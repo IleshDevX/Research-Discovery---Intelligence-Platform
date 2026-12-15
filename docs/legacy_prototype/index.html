@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ResearchFlow - Advanced Academic Discovery Platform</title>
+  <meta name="description" content="Transform your research workflow with AI-powered paper discovery, intelligent insights, and collaborative research tools. Join thousands of researchers worldwide." />
+
+  <!-- Fonts & optional GSAP (commented if you don't want external libs) -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Optional GSAP: <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script> -->
+
+  <style>
+    :root{
+      --bg:#0a0a0f;
+      --card:#12121a;
+      --surface:#1a1a24;
+      --muted:#8892b0;
+      --text-primary:#f8fafc;
+      --text-secondary:#cbd5e1;
+      --primary:#3b82f6;
+      --primary-hover:#2563eb;
+      --secondary:#8b5cf6;
+      --accent:#10b981;
+      --warning:#f59e0b;
+      --glass: rgba(255,255,255,0.06);
+      --glass-strong: rgba(255,255,255,0.1);
+      --gradient-primary: linear-gradient(135deg, var(--primary), var(--secondary));
+      --gradient-accent: linear-gradient(135deg, var(--accent), var(--primary));
+      --radius:16px;
+      --max-w:1400px;
+      --easing: cubic-bezier(.16,.84,.24,1);
+      --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.2);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.3);
+      color-scheme: dark;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);color:var(--text-primary);-webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;line-height:1.6;
+    }
+
+    /* Smooth scrolling */
+    html{scroll-behavior:smooth}
+
+    /* Container */
+    .wrap{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+    .section{padding:80px 0}
+
+    /* NAV */
+    header.nav{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,10,15,0.8);border-bottom:1px solid rgba(255,255,255,0.08);transition:all 0.3s var(--easing)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--max-w);margin:0 auto}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:12px;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:white;box-shadow:var(--shadow-md)}
+    .brand-text h1{margin:0;font-size:22px;font-weight:800;background:var(--gradient-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .brand-text p{margin:0;font-size:12px;color:var(--muted)}
+    nav.nav-links{display:flex;gap:32px;align-items:center}
+    nav.nav-links a{color:var(--text-secondary);text-decoration:none;font-weight:500;transition:all 0.3s var(--easing);position:relative}
+    nav.nav-links a:hover{color:var(--primary)}
+    nav.nav-links a.active{color:var(--primary)}
+    .nav-actions{display:flex;gap:12px;align-items:center}
+    .btn{
+      padding:12px 24px;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+      transition:all 0.3s var(--easing);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      text-decoration:none;
+    }
+    .btn-primary{
+      background:var(--gradient-primary);
+      color:white;
+      box-shadow:var(--shadow-md);
+      white-space:nowrap;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .searchbar .btn-primary{
+      padding:16px 24px;
+      margin:0;
+    }
+    .btn-secondary{
+      background:var(--surface);
+      color:var(--text-primary);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .btn-secondary:hover{background:var(--glass-strong)}
+    .btn-ghost{
+      background:transparent;
+      color:var(--text-secondary);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .btn-ghost:hover{background:var(--glass);color:var(--text-primary)}
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding-top:80px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59,130,246,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 60%, rgba(139,92,246,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, rgba(16,185,129,0.08) 0%, transparent 50%);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity:0.3;
+    }
+    .hero-content{
+      max-width:var(--max-w);
+      margin:0 auto;
+      padding:0 24px;
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.1);
+      padding:8px 16px;
+      border-radius:50px;
+      font-size:14px;
+      color:var(--text-secondary);
+      margin-bottom:24px;
+    }
+    .hero h1{
+      font-size:clamp(32px,6vw,72px);
+      font-weight:900;
+      margin:0 0 24px;
+      line-height:1.1;
+      background:linear-gradient(135deg,var(--text-primary),var(--primary));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .hero p{
+      font-size:clamp(16px,2vw,20px);
+      color:var(--text-secondary);
+      margin:0 0 40px;
+      max-width:600px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .hero-actions{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom:60px;
+    }
+
+    .hero-search{
+      max-width:800px;
+      margin:0 auto;
+    }
+    .searchbar{
+      display:flex;
+      gap:12px;
+      align-items:stretch;
+      background:var(--surface);
+      padding:8px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:var(--shadow-md);
+      backdrop-filter:blur(20px);
+      transition:all 0.3s var(--easing);
+    }
+    .searchbar:hover{
+      border-color:rgba(59,130,246,0.3);
+      box-shadow:var(--shadow-lg);
+    }
+    .searchbar input{
+      flex:1;
+      background:transparent;
+      border:none;
+      color:var(--text-primary);
+      outline:none;
+      padding:16px;
+      font-size:16px;
+      min-width:0;
+    }
+    .searchbar input::placeholder{color:var(--muted)}
+    .searchbar select{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.1);
+      color:var(--text-primary);
+      outline:none;
+      padding:12px 16px;
+      border-radius:8px;
+      min-width:170px;
+      font-size:14px;
+      font-weight:500;
+      cursor:pointer;
+      transition:all 0.3s var(--easing);
+      appearance:none;
+      background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+      background-position:right 12px center;
+      background-repeat:no-repeat;
+      background-size:16px;
+      padding-right:40px;
+    }
+    .searchbar select:hover{
+      border-color:rgba(59,130,246,0.5);
+      background-color:var(--glass-strong);
+    }
+    .searchbar select:focus{
+      border-color:var(--primary);
+      box-shadow:0 0 0 2px rgba(59,130,246,0.2);
+    }
+    .searchbar select option{
+      background:var(--card);
+      color:var(--text-primary);
+      padding:8px 12px;
+      border:none;
+    }
+
+    /* Section Styling */
+    .section-header{
+      text-align:center;
+      margin-bottom:60px;
+    }
+    .section-header h2{
+      font-size:clamp(28px,4vw,48px);
+      font-weight:800;
+      margin:0 0 16px;
+      color:var(--text-primary);
+    }
+    .section-header p{
+      font-size:18px;
+      color:var(--text-secondary);
+      max-width:600px;
+      margin:0 auto;
+    }
+
+    /* Features Grid */
+    .features{
+      background:var(--surface);
+      position:relative;
+    }
+    .features::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:linear-gradient(135deg,rgba(59,130,246,0.05),rgba(139,92,246,0.05));
+    }
+    .features-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:32px;
+      position:relative;
+      z-index:2;
+    }
+    .feature-card{
+      background:var(--card);
+      padding:32px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all 0.3s var(--easing);
+      position:relative;
+      overflow:hidden;
+    }
+    .feature-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:1px;
+      background:var(--gradient-primary);
+      transform:scaleX(0);
+      transition:transform 0.3s var(--easing);
+    }
+    .feature-card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+    }
+    .feature-card:hover::before{
+      transform:scaleX(1);
+    }
+    .feature-icon{
+      font-size:32px;
+      margin-bottom:16px;
+    }
+    .feature-card h3{
+      font-size:20px;
+      font-weight:700;
+      margin:0 0 12px;
+      color:var(--text-primary);
+    }
+    .feature-card p{
+      color:var(--text-secondary);
+      line-height:1.6;
+      margin:0;
+    }
+
+    /* Platform Demo */
+    .platform-demo{
+      background:var(--bg);
+    }
+    .demo-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:center;
+    }
+    .demo-text h2{
+      font-size:clamp(24px,3vw,40px);
+      font-weight:800;
+      margin:0 0 20px;
+      color:var(--text-primary);
+    }
+    .demo-text p{
+      font-size:18px;
+      color:var(--text-secondary);
+      margin:0 0 32px;
+      line-height:1.6;
+    }
+    .demo-features{
+      margin-bottom:32px;
+    }
+    .demo-feature{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .checkmark{
+      color:var(--accent);
+      font-weight:bold;
+      font-size:16px;
+    }
+    .demo-actions{
+      display:flex;
+      gap:16px;
+    }
+    .demo-visual{
+      position:relative;
+    }
+    .search-interface{
+      background:var(--card);
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.1);
+      overflow:hidden;
+      box-shadow:var(--shadow-lg);
+    }
+    .interface-header{
+      background:var(--surface);
+      padding:16px 24px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+    .interface-tabs{
+      display:flex;
+      gap:24px;
+    }
+    .tab{
+      padding:8px 16px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:all 0.3s var(--easing);
+      color:var(--text-secondary);
+    }
+    .tab.active{
+      background:var(--primary);
+      color:white;
+    }
+    .interface-content{
+      padding:24px;
+      min-height:300px;
+    }
+
+    /* About Section */
+    .about-section{
+      background:var(--bg);
+      position:relative;
+    }
+    .about-section::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:radial-gradient(circle at 30% 70%, rgba(59,130,246,0.05), transparent),
+                 radial-gradient(circle at 70% 30%, rgba(139,92,246,0.05), transparent);
+    }
+    .about-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:80px;
+      align-items:start;
+      position:relative;
+      z-index:2;
+    }
+    .about-text .section-header{
+      text-align:left;
+      margin-bottom:32px;
+    }
+    .about-description p{
+      font-size:16px;
+      line-height:1.7;
+      color:var(--text-secondary);
+      margin-bottom:24px;
+    }
+    .about-stats{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:32px;
+      margin-top:40px;
+    }
+    .stat-item{
+      text-align:center;
+      padding:24px;
+      background:var(--surface);
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all 0.3s var(--easing);
+    }
+    .stat-item:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-md);
+    }
+    .stat-number{
+      font-size:32px;
+      font-weight:800;
+      color:var(--primary);
+      margin-bottom:8px;
+    }
+    .stat-label{
+      font-size:14px;
+      color:var(--text-secondary);
+      font-weight:500;
+    }
+    .about-visual{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+    .about-card{
+      background:var(--card);
+      padding:32px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all 0.3s var(--easing);
+      position:relative;
+      overflow:hidden;
+    }
+    .about-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      height:2px;
+      background:var(--gradient-primary);
+      transform:scaleX(0);
+      transition:transform 0.3s var(--easing);
+    }
+    .about-card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+    }
+    .about-card:hover::before{
+      transform:scaleX(1);
+    }
+    .about-icon{
+      font-size:32px;
+      margin-bottom:16px;
+    }
+    .about-card h3{
+      font-size:20px;
+      font-weight:700;
+      margin:0 0 12px;
+      color:var(--text-primary);
+    }
+    .about-card p{
+      color:var(--text-secondary);
+      line-height:1.6;
+      margin:0;
+    }
+
+    /* Testimonials */
+    .testimonials{
+      background:var(--surface);
+    }
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:32px;
+    }
+    .testimonial-card{
+      background:var(--card);
+      padding:32px;
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all 0.3s var(--easing);
+    }
+    .testimonial-card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+    }
+    .testimonial-content p{
+      font-size:16px;
+      line-height:1.6;
+      color:var(--text-secondary);
+      margin:0 0 24px;
+      font-style:italic;
+    }
+    .testimonial-author{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .author-avatar{
+      width:48px;
+      height:48px;
+      border-radius:50%;
+      background:var(--gradient-primary);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:white;
+    }
+    .author-name{
+      font-weight:600;
+      color:var(--text-primary);
+      margin-bottom:4px;
+    }
+    .author-title{
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    /* CTA Section */
+    .cta-section{
+      background:var(--bg);
+      position:relative;
+    }
+    .cta-section::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      bottom:0;
+      background:radial-gradient(circle at center,rgba(59,130,246,0.1),transparent);
+    }
+    .cta-content{
+      text-align:center;
+      position:relative;
+      z-index:2;
+    }
+    .cta-content h2{
+      font-size:clamp(28px,4vw,48px);
+      font-weight:800;
+      margin:0 0 16px;
+      color:var(--text-primary);
+    }
+    .cta-content p{
+      font-size:18px;
+      color:var(--text-secondary);
+      margin:0 0 32px;
+      max-width:600px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .cta-actions{
+      display:flex;
+      gap:16px;
+      justify-content:center;
+      margin-bottom:24px;
+      flex-wrap:wrap;
+    }
+    .cta-features{
+      display:flex;
+      gap:32px;
+      justify-content:center;
+      flex-wrap:wrap;
+      font-size:14px;
+      color:var(--text-secondary);
+    }
+
+    /* Search Results */
+    .search-results{
+      background:var(--bg);
+      min-height:80vh;
+    }
+    .results-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:32px;
+      flex-wrap:wrap;
+      gap:16px;
+    }
+    .results-info h2{
+      margin:0 0 8px;
+      font-size:28px;
+      color:var(--text-primary);
+    }
+    .results-info p{
+      margin:0;
+      color:var(--muted);
+    }
+    .results-actions{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .fav-badge{
+      background:var(--gradient-accent);
+      padding:8px 16px;
+      border-radius:50px;
+      color:white;
+      font-weight:600;
+      font-size:14px;
+    }
+    .results-layout{
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:32px;
+    }
+    .filters-sidebar{
+      background:rgba(26,28,34,0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px 0 rgba(59,130,246,0.10), 0 1.5px 8px 0 rgba(0,0,0,0.10);
+      padding:32px 28px 28px 28px;
+      border-radius:22px;
+      border:1.5px solid rgba(59,130,246,0.13);
+      height:fit-content;
+      position:sticky;
+      top:100px;
+      min-width:260px;
+      max-width:340px;
+      transition:box-shadow 0.3s, border-color 0.3s;
+    }
+    .filters-sidebar:hover {
+      box-shadow: 0 12px 40px 0 rgba(59,130,246,0.18), 0 2px 12px 0 rgba(0,0,0,0.13);
+      border-color: rgba(59,130,246,0.22);
+    }
+    .filters-sidebar .filter-group {
+      margin-bottom: 28px;
+    }
+    .filters-sidebar label {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      letter-spacing: 0.01em;
+    }
+    .filters-sidebar input[type="date"] {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.13);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 15px;
+      margin-right: 8px;
+      margin-bottom: 0;
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 0;
+      transition: border-color 0.2s;
+    }
+    .filters-sidebar input[type="date"]:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+    .filters-sidebar select {
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+    .filters-sidebar .recent-list {
+      margin-top: 8px;
+    }
+    .filters-sidebar #toggleFilters {
+      float: right;
+      margin-top: -4px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--glass-strong);
+      color: var(--primary);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .filters-sidebar #toggleFilters:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .sidebar-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:24px;
+    }
+    .filter-group{
+      margin-bottom:24px;
+    }
+    .filter-group label{
+      display:block;
+      font-weight:600;
+      margin-bottom:8px;
+      color:var(--text-primary);
+      font-size:14px;
+    }
+    .filter-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    @media (max-width: 600px) {
+      .filter-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .filter-row input[type="date"] {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+    .filter-row input,
+    .filter-group select{
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:8px;
+      padding:8px 12px;
+      color:var(--text-primary);
+      font-size:14px;
+    }
+    .recent-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+    .recent-list li{
+      background:var(--surface);
+      padding:8px 12px;
+      border-radius:8px;
+      margin-bottom:8px;
+      font-size:13px;
+      color:var(--text-secondary);
+      cursor:pointer;
+      transition:all 0.3s var(--easing);
+    }
+    .recent-list li:hover{
+      background:var(--glass);
+      color:var(--text-primary);
+    }
+    .results-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(400px,1fr));
+      gap:24px;
+    }
+    .load-more-container{
+      text-align:center;
+      margin-top:40px;
+    }
+
+    /* Responsive Design */
+    @media (max-width:1200px){
+      .results-layout{grid-template-columns:1fr}
+      .demo-content{grid-template-columns:1fr;gap:40px}
+      .about-content{grid-template-columns:1fr;gap:40px}
+    }
+    @media (max-width:768px){
+      .nav-links{display:none}
+      .nav-actions{gap:8px}
+      .hero-actions{flex-direction:column;align-items:center}
+      .searchbar{
+        flex-direction:column;
+        gap:12px;
+        align-items:stretch;
+        padding:16px;
+      }
+      .searchbar select{
+        min-width:100%;
+        padding:16px;
+      }
+      .searchbar .btn-primary{
+        padding:16px;
+        justify-content:center;
+      }
+      .features-grid{grid-template-columns:1fr}
+      .about-content{grid-template-columns:1fr;gap:32px}
+      .about-stats{grid-template-columns:1fr;gap:16px}
+      .testimonials-grid{grid-template-columns:1fr}
+      .cta-actions{flex-direction:column;align-items:center}
+      .cta-features{flex-direction:column;gap:12px}
+      .results-grid{grid-template-columns:1fr}
+    }
+
+    /* Paper Cards */
+    .paper-card{
+      background:var(--card);
+      padding:24px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:all 0.3s var(--easing);
+      cursor:pointer;
+    }
+    .paper-card:hover{
+      transform:translateY(-4px);
+      box-shadow:var(--shadow-lg);
+      border-color:rgba(59,130,246,0.3);
+    }
+    .paper-card h3{
+      margin:0 0 12px;
+      font-size:18px;
+      font-weight:600;
+      color:var(--text-primary);
+      line-height:1.4;
+    }
+    .paper-meta{
+      color:var(--muted);
+      font-size:14px;
+      margin-bottom:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+    .paper-snippet{
+      color:var(--text-secondary);
+      line-height:1.5;
+      margin-bottom:16px;
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .paper-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .action-btn{
+      padding:6px 12px;
+      border-radius:6px;
+      background:var(--surface);
+      border:1px solid rgba(255,255,255,0.1);
+      color:var(--text-secondary);
+      font-size:12px;
+      cursor:pointer;
+      transition:all 0.3s var(--easing);
+    }
+    .action-btn:hover{
+      background:var(--glass);
+      color:var(--text-primary);
+    }
+
+    /* Footer */
+    .footer{
+      background:var(--surface);
+      border-top:1px solid rgba(255,255,255,0.08);
+      padding:60px 0 24px;
+    }
+    .footer-content{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr 1fr 1.5fr;
+      gap:40px;
+      margin-bottom:40px;
+    }
+    .footer-section h3{
+      font-size:20px;
+      font-weight:700;
+      color:var(--text-primary);
+      margin:0 0 12px;
+    }
+    .footer-section h4{
+      font-size:16px;
+      font-weight:600;
+      color:var(--text-primary);
+      margin:0 0 16px;
+    }
+    .footer-section p{
+      color:var(--text-secondary);
+      margin:0 0 16px;
+      line-height:1.5;
+    }
+    .footer-brand{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      margin-bottom:24px;
+    }
+    .footer-social{
+      display:flex;
+      gap:12px;
+    }
+    .social-link{
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.1);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      transition:all 0.3s var(--easing);
+    }
+    .social-link:hover{
+      background:var(--primary);
+      transform:translateY(-2px);
+    }
+    .footer-links{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+    .footer-links li{
+      margin-bottom:8px;
+    }
+    .footer-links a{
+      color:var(--text-secondary);
+      text-decoration:none;
+      transition:color 0.3s var(--easing);
+    }
+    .footer-links a:hover{
+      color:var(--primary);
+    }
+    .newsletter{
+      display:flex;
+      gap:8px;
+      margin-top:16px;
+    }
+    .newsletter-input{
+      flex:1;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:var(--card);
+      color:var(--text-primary);
+      font-size:14px;
+    }
+    .newsletter-btn{
+      padding:10px 16px;
+      font-size:14px;
+    }
+    .footer-bottom{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-top:24px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      flex-wrap:wrap;
+      gap:16px;
+    }
+    .footer-copyright p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .footer-copyright a{
+      color:var(--primary);
+      text-decoration:none;
+    }
+    .footer-legal{
+      display:flex;
+      gap:24px;
+    }
+    .footer-legal a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      transition:color 0.3s var(--easing);
+    }
+    .footer-legal a:hover{
+      color:var(--text-primary);
+    }
+
+    /* Demo Specific Styles */
+    .demo-paper{
+      background:var(--surface);
+      padding:16px;
+      border-radius:12px;
+      margin-bottom:12px;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:all 0.3s var(--easing);
+    }
+    .demo-paper:hover{
+      background:var(--glass);
+      transform:translateX(4px);
+    }
+    .demo-paper h4{
+      margin:0 0 8px;
+      font-size:14px;
+      color:var(--text-primary);
+    }
+    .demo-meta{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .demo-search input{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:var(--surface);
+      color:var(--text-primary);
+      font-size:14px;
+    }
+    .demo-search input::placeholder{
+      color:var(--muted);
+    }
+
+    /* Mobile responsiveness for footer */
+    @media (max-width:768px){
+      .footer-content{
+        grid-template-columns:1fr;
+        gap:32px;
+      }
+      .footer-bottom{
+        flex-direction:column;
+        text-align:center;
+      }
+      .newsletter{
+        flex-direction:column;
+      }
+    }
+
+    /* Utility Classes */
+    .hidden{display:none !important}
+    .visible{display:block !important}
+    .text-center{text-align:center}
+    .text-left{text-align:left}
+    .text-right{text-align:right}
+    
+    /* Animation Classes */
+    .fade-in{
+      animation:fadeIn 0.6s var(--easing) forwards;
+    }
+    .slide-up{
+      animation:slideUp 0.8s var(--easing) forwards;
+    }
+    
+    @keyframes fadeIn{
+      from{opacity:0}
+      to{opacity:1}
+    }
+    
+    @keyframes slideUp{
+      from{opacity:0;transform:translateY(20px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s}
+    .modal.open{opacity:1;pointer-events:all}
+    .modal-card{width:100%;max-width:920px;background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.015));border-radius:12px;padding:20px}
+
+    /* Favorites */
+    .fav-badge{background:linear-gradient(90deg,var(--accent4),var(--accent1));padding:6px 8px;border-radius:8px;color:#021;font-weight:700}
+
+    /* Timeline */
+    .timeline{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .timeline li{background:var(--glass);padding:8px;border-radius:10px}
+
+    footer{padding:28px 24px;color:var(--muted);font-size:14px}
+
+    /* small utilities */
+    .hidden{display:none}
+
+    /* Animations triggered by JS adding .in-view */
+    .headline.in-view{opacity:1;transform:none}
+    .tagline.in-view{opacity:1;filter:none;transform:none}
+    .card.in-view{opacity:1;transform:none}
+
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo">RF</div>
+        <div class="brand-text">
+          <h1>ResearchFlow</h1>
+          <p>Academic Discovery Platform</p>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🚀</span>
+        <span>Join 50,000+ researchers worldwide</span>
+      </div>
+      
+      <h1>Accelerate Your Research with AI-Powered Discovery</h1>
+      
+      <p>Transform how you discover, analyze, and collaborate on academic research. Our intelligent platform connects you with relevant papers, generates insights, and streamlines your research workflow.</p>
+      
+      <div class="hero-search">
+        <div class="searchbar" role="search" aria-label="Search Research Papers">
+          <input id="q" type="search" placeholder="Try: 'machine learning in healthcare', 'quantum computing', 'climate change'" />
+          <select id="category">
+            <option value="all">All Fields</option>
+            <option value="cs">Computer Science</option>
+            <option value="math">Mathematics</option>
+            <option value="physics">Physics</option>
+            <option value="bio">Biology</option>
+            <option value="med">Medicine</option>
+            <option value="econ">Economics</option>
+          </select>
+          <button class="btn btn-primary" id="searchBtn">
+            <span>Search</span>
+            <span>🔍</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Results Section -->
+  <section class="section search-results hidden" id="searchResults">
+    <div class="wrap">
+      <div class="results-header">
+        <div class="results-info">
+          <h2 id="resultsTitle">Search Results</h2>
+          <p id="resultsCount">Found 0 papers</p>
+        </div>
+        <div class="results-actions">
+          <span class="fav-badge" id="favCount">0 Saved</span>
+          <button class="btn btn-secondary" id="exportResults">Export</button>
+        </div>
+      </div>
+
+      <div class="results-layout">
+        <aside class="filters-sidebar" id="filters">
+          <div class="sidebar-header">
+            <strong>Refine Results</strong>
+            <button id="toggleFilters" class="btn-ghost">Collapse</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="from">Date Range</label>
+            <div class="filter-row">
+              <input id="from" type="date" />
+              <input id="to" type="date" />
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label for="sort">Sort By</label>
+            <select id="sort">
+              <option value="relevance">Relevance</option>
+              <option value="submittedDate">Newest First</option>
+              <option value="citations">Most Cited</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label>Recent Searches</label>
+            <ul class="recent-list" id="recentList"></ul>
+          </div>
+        </aside>
+
+        <div class="results-content">
+          <div id="resultsGrid" class="results-grid"></div>
+          <div class="load-more-container">
+            <button id="loadMore" class="btn btn-secondary">Load More Results</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features" id="features">
+    <div class="wrap">
+      <div class="section-header">
+        <h2>Powerful Features for Modern Researchers</h2>
+        <p>Everything you need to streamline your research process and discover breakthrough insights.</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI-Powered Discovery</h3>
+          <p>Our advanced algorithms analyze millions of papers to surface the most relevant research for your field of study.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Smart Analytics</h3>
+          <p>Get instant insights on research trends, citation patterns, and emerging topics in your domain.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <h3>Knowledge Graphs</h3>
+          <p>Visualize connections between papers, authors, and concepts to uncover hidden relationships.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3>Collaboration Tools</h3>
+          <p>Share findings, annotate papers, and collaborate with your research team in real-time.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Cross-Platform Sync</h3>
+          <p>Access your research library and notes across all devices with seamless synchronization.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Alerts</h3>
+          <p>Stay updated with personalized notifications about new papers in your research areas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about-section" id="about">
+    <div class="wrap">
+      <div class="about-content">
+        <div class="about-text">
+          <div class="section-header">
+            <h2>About ResearchFlow</h2>
+            <p>Empowering researchers worldwide with intelligent tools for academic discovery</p>
+          </div>
+          
+          <div class="about-description">
+            <p>ResearchFlow was born from the vision of making academic research more accessible, efficient, and collaborative. Our platform leverages advanced AI and intuitive design to help researchers discover, analyze, and share knowledge faster than ever before.</p>
+            
+            <p>Built by researchers, for researchers, we understand the challenges of navigating the vast landscape of academic literature. That's why we've created a comprehensive solution that not only helps you find relevant papers but also provides intelligent insights and seamless collaboration tools.</p>
+          </div>
+          
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">50,000+</div>
+              <div class="stat-label">Active Researchers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">100M+</div>
+              <div class="stat-label">Papers Indexed</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">500+</div>
+              <div class="stat-label">Universities</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">99.9%</div>
+              <div class="stat-label">Uptime</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="about-visual">
+          <div class="about-card">
+            <div class="about-icon">🔬</div>
+            <h3>Our Mission</h3>
+            <p>To accelerate scientific discovery by making research more accessible, collaborative, and intelligent through cutting-edge technology.</p>
+          </div>
+          
+          <div class="about-card">
+            <div class="about-icon">🌍</div>
+            <h3>Global Impact</h3>
+            <p>Supporting researchers across all disciplines and continents, fostering international collaboration and knowledge sharing.</p>
+          </div>
+          
+          <div class="about-card">
+            <div class="about-icon">🚀</div>
+            <h3>Innovation</h3>
+            <p>Continuously evolving with the latest AI technologies to provide researchers with the most advanced tools available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section testimonials" id="testimonials">
+    <div class="wrap">
+      <div class="section-header">
+        <h2>Trusted by Leading Researchers</h2>
+        <p>See how ResearchFlow is transforming academic research across institutions worldwide.</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"ResearchFlow has revolutionized how I discover relevant papers. The AI recommendations are incredibly accurate, saving me hours of manual searching."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">DR</div>
+            <div>
+              <div class="author-name">Dr. Sarah Chen</div>
+              <div class="author-title">Professor of Computer Science, MIT</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"The collaboration features have made working with my research team seamless. We can annotate papers together and share insights in real-time."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">MJ</div>
+            <div>
+              <div class="author-name">Prof. Michael Johnson</div>
+              <div class="author-title">Director of AI Research, Stanford</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            <p>"The knowledge graph visualization helped me discover connections I never would have found otherwise. It's like having a research assistant that never sleeps."</p>
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">EL</div>
+            <div>
+              <div class="author-name">Dr. Emily Rodriguez</div>
+              <div class="author-title">Research Scientist, Google AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div style="display:flex;justify-content:space-between;align-items:start;gap:12px">
+        <div>
+          <h3 id="modalTitle">Title</h3>
+          <div class="meta" id="modalAuthors">Authors</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="small" id="openArxiv">Open on arXiv</button>
+          <button class="small" id="downloadPdf">Download PDF</button>
+          <button class="small" id="citeBtn">Cite</button>
+          <button class="small" id="closeModal">Close</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px" id="modalDate"></div>
+      <div style="margin-top:12px" id="modalAbstract"></div>
+
+      <h4 style="margin-top:14px">Related Papers</h4>
+      <div id="related" style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"></div>
+    </div>
+  </div>
+
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-brand">
+            <div>
+              <h3>ResearchFlow</h3>
+              <p>Accelerating academic discovery through intelligent research tools.</p>
+            </div>
+          </div>
+          <div class="footer-social">
+            <a href="#" class="social-link">📧</a>
+            <a href="#" class="social-link">🐦</a>
+            <a href="#" class="social-link">💼</a>
+            <a href="#" class="social-link">📚</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#platform">Platform</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+            <li><a href="#api">API</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#docs">Documentation</a></li>
+            <li><a href="#tutorials">Tutorials</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#support">Support</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#terms">Terms</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Stay Updated</h4>
+          <p>Get the latest research insights and platform updates.</p>
+          <div class="newsletter">
+            <input type="email" placeholder="Enter your email" class="newsletter-input">
+            <button class="btn btn-primary newsletter-btn">Subscribe</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-copyright">
+          <p>&copy; 2025 ResearchFlow. All rights reserved.</p>
+          <p>Data powered by arXiv API • <a href="https://arxiv.org" target="_blank" rel="noopener">arXiv.org</a></p>
+        </div>
+        <div class="footer-legal">
+          <a href="#privacy">Privacy Policy</a>
+          <a href="#terms">Terms of Service</a>
+          <a href="#cookies">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Utilities ---------- */
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // Simple helper to create elements
+    function el(tag, props = {}, children = []) { 
+      const e = document.createElement(tag);
+      Object.assign(e, props);
+      children.forEach(c => e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+      return e;
+    }
+
+    /* ---------- Global Variables ---------- */
+    let state = { q: '', category: 'all', start: 0, max_results: 10, totalResults: 0 };
+  // Use HTTPS for arXiv API
+  const API_BASE = 'https://export.arxiv.org/api/query?';
+  // CORS proxy fallback (public, no key required)
+  const CORS_PROXY = 'https://corsproxy.io/?';
+    let resultsGrid = null;
+    let loadMoreBtn = null;
+    
+    // Initialize elements after DOM loads
+    document.addEventListener('DOMContentLoaded', function() {
+      resultsGrid = $('#resultsGrid');
+      loadMoreBtn = $('#loadMore');
+      console.log('Elements initialized:', { resultsGrid: !!resultsGrid, loadMoreBtn: !!loadMoreBtn });
+    });
+
+    /* ---------- Navigation & Smooth Scrolling ---------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+          }
+        });
+      });
+    });
+
+    /* ---------- Search Interface Interactions ---------- */
+    function showSearchResults() {
+      const searchResults = document.getElementById('searchResults');
+      if (searchResults) {
+        searchResults.classList.remove('hidden');
+        // Removed auto scroll to prevent unwanted jumps
+      }
+    }
+
+    function hideSearchResults() {
+      const searchResults = document.getElementById('searchResults');
+      if (searchResults) {
+        searchResults.classList.add('hidden');
+      }
+    }
+
+    /* ---------- Platform Demo Interface ---------- */
+    function initPlatformDemo() {
+      const demoContent = $('#platformDemo');
+      const demoData = [
+        { title: "Machine Learning in Healthcare", authors: "Dr. Smith et al.", year: "2024", citations: 234 },
+        { title: "Quantum Computing Applications", authors: "Prof. Johnson", year: "2024", citations: 156 },
+        { title: "Climate Change Modeling", authors: "Dr. Chen, Dr. Rodriguez", year: "2023", citations: 445 }
+      ];
+      
+      demoContent.innerHTML = demoData.map(paper => `
+        <div class="demo-paper">
+          <h4>${paper.title}</h4>
+          <div class="demo-meta">${paper.authors} • ${paper.year} • ${paper.citations} citations</div>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('load', initPlatformDemo);
+
+    /* ---------- arXiv API interaction (ATOM XML parsing) ---------- */
+
+    function buildQuery() {
+      const qInput = $('#q');
+      const catInput = $('#category');
+      
+      let q = qInput ? qInput.value.trim() : '';
+      const cat = catInput ? catInput.value : 'all';
+      
+      let search = '';
+      
+      // Build query according to arXiv API documentation
+      if(!q && cat !== 'all') { 
+        // Category search only
+        search = `cat:${cat}*`;
+      } else if(q && cat !== 'all') { 
+        // Combined search: query terms AND category
+        search = `all:"${q}"+AND+cat:${cat}*`;
+      } else if(q) {
+        // Text search only
+        search = `all:"${q}"`;
+      } else {
+        // Default search for popular topics
+        search = 'all:"machine learning"';
+      }
+      
+      console.log('Search query:', search);
+      return search;
+    }
+
+    async function fetchPapers(reset = true) {
+      console.log('Fetching papers, reset:', reset);
+      
+      // Show loading state
+      if (resultsGrid) {
+        if (reset) {
+          resultsGrid.innerHTML = '<div class="loading-state" style="text-align:center;padding:40px;color:var(--muted);">🔍 Searching papers...</div>';
+          state.start = 0;
+          state.totalResults = 0;
+          
+          // Update results count to show loading
+          const resultsCount = document.getElementById('resultsCount');
+          if (resultsCount) {
+            resultsCount.textContent = 'Searching...';
+          }
+        }
+      } else {
+        console.error('Results grid not found');
+        return;
+      }
+      
+      const searchQuery = buildQuery();
+      const url = `${API_BASE}search_query=${encodeURIComponent(searchQuery)}&start=${state.start}&max_results=${state.max_results}&sortBy=relevance&sortOrder=descending`;
+      console.log('API URL:', url);
+
+      // Helper to fetch and parse XML
+      async function fetchAndParse(fetchUrl) {
+        const res = await fetch(fetchUrl, {
+          method: 'GET',
+          headers: { 'Accept': 'application/atom+xml' }
+        });
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+        const text = await res.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, 'application/xml');
+        const parseError = xml.querySelector('parsererror');
+        if (parseError) throw new Error('XML parsing error: ' + parseError.textContent);
+        return xml;
+      }
+
+      try {
+        let xml;
+        try {
+          xml = await fetchAndParse(url);
+        } catch (err) {
+          // If CORS error or network error, try proxy
+          console.warn('Direct fetch failed, trying CORS proxy...', err);
+          xml = await fetchAndParse(CORS_PROXY + encodeURIComponent(url));
+        }
+
+        // Clear loading state
+        if (reset && resultsGrid) resultsGrid.innerHTML = '';
+
+        // Get entries using proper namespace
+        const entries = Array.from(xml.querySelectorAll('entry'));
+        // Get total results - arXiv uses opensearch namespace
+        const totalResultsEl = xml.querySelector('opensearch\\:totalResults') || 
+                              xml.querySelector('totalResults') ||
+                              xml.getElementsByTagNameNS('http://a9.com/-/spec/opensearch/1.1/', 'totalResults')[0];
+        state.totalResults = parseInt(totalResultsEl?.textContent || entries.length);
+
+        if (entries.length === 0) {
+          // Update results count to show 0
+          const resultsCount = document.getElementById('resultsCount');
+          if (resultsCount) resultsCount.textContent = 'Found 0 papers';
+          if (resultsGrid) {
+            resultsGrid.innerHTML = `
+              <div style="color:var(--muted);text-align:center;padding:40px;">
+                <h3>No papers found</h3>
+                <p>Try different keywords or browse by category</p>
+                <button class="btn btn-secondary" onclick="fetchPapers(true)" style="margin-top:16px;">Try Default Search</button>
+              </div>
+            `;
+          }
+          showSearchResults();
+          return;
+        }
+
+        renderEntries(entries);
+        state.start += state.max_results;
+
+      } catch(err) {
+        console.error('Fetch error:', err);
+        if (resultsGrid) {
+          resultsGrid.innerHTML = `
+            <div style="color:var(--muted);text-align:center;padding:40px;">
+              <h3>⚠️ Search Temporarily Unavailable</h3>
+              <p><strong>Error:</strong> ${err.message}</p>
+              <div style="margin-top:20px;padding:20px;background:var(--surface);border-radius:12px;text-align:left;">
+                <h4>This might happen because:</h4>
+                <ul style="margin:10px 0;">
+                  <li>🌐 CORS restrictions from arXiv API (browser limitation)</li>
+                  <li>🔒 Browser security policies</li>
+                  <li>⏱️ Temporary API downtime</li>
+                </ul>
+                <p><strong>Solutions:</strong></p>
+                <ul style="margin:10px 0;">
+                  <li>Try refreshing the page</li>
+                  <li>Use a CORS browser extension or try a different browser</li>
+                  <li>Access directly: <a href="https://arxiv.org" target="_blank" style="color:var(--primary)">arxiv.org</a></li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" onclick="location.reload()" style="margin-top:16px;">🔄 Refresh Page</button>
+            </div>
+          `;
+        }
+        showSearchResults();
+      }
+    }
+
+    function renderEntries(entries){
+      console.log('Rendering entries:', entries.length);
+      showSearchResults();
+      
+      const resultsCount = document.getElementById('resultsCount');
+      if (resultsCount) {
+        resultsCount.textContent = `Found ${state.totalResults} papers`;
+      }
+      
+      if (!resultsGrid) {
+        console.error('Results grid not found!');
+        return;
+      }
+      
+      // Clear any existing "no results" messages if we have entries
+      if (entries.length > 0) {
+        resultsGrid.innerHTML = '';
+      }
+      
+      for(const entry of entries){
+        console.log('Processing entry:', entry);
+        
+        // Extract data with better error handling
+        const id = entry.querySelector('id')?.textContent || '';
+        const title = entry.querySelector('title')?.textContent?.trim().replace(/\s+/g, ' ') || 'No title';
+        
+        // Handle authors - arXiv uses different structure
+        const authorElements = entry.querySelectorAll('author name') || entry.querySelectorAll('author > name');
+        const authors = Array.from(authorElements).map(n => n.textContent).join(', ') || 'Unknown authors';
+        
+        const updated = entry.querySelector('updated')?.textContent?.split('T')[0] || entry.querySelector('published')?.textContent?.split('T')[0] || '';
+        const summary = entry.querySelector('summary')?.textContent?.trim().replace(/\s+/g, ' ').substring(0, 300) + '...' || '';
+        
+        // Find PDF link
+        const links = Array.from(entry.querySelectorAll('link'));
+        const pdfLink = links.find(l => l.getAttribute('title') === 'pdf')?.getAttribute('href') || 
+                      links.find(l => l.getAttribute('type') === 'application/pdf')?.getAttribute('href') ||
+                      (id ? id.replace('/abs/', '/pdf/') + '.pdf' : '');
+        
+        const categories = Array.from(entry.querySelectorAll('category')).map(c => c.getAttribute('term')).slice(0, 3).join(', ') || 'General';
+
+        console.log('Extracted data:', { title, authors, updated, categories });
+
+        // Create card
+        const card = document.createElement('article');
+        card.className = 'paper-card';
+        card.tabIndex = 0;
+        
+        // Title
+        const h3 = document.createElement('h3');
+        h3.textContent = title;
+        h3.style.cursor = 'pointer';
+        h3.addEventListener('click', () => openModal({id, title, authors, updated, summary, pdfLink, categories}));
+        card.appendChild(h3);
+        
+        // Meta information
+        const meta = document.createElement('div');
+        meta.className = 'paper-meta';
+        meta.innerHTML = `
+          <span>👤 ${authors}</span>
+          <span>📅 ${updated}</span>
+          <span>🏷️ ${categories}</span>
+        `;
+        card.appendChild(meta);
+        
+        // Summary
+        const snippetDiv = document.createElement('div');
+        snippetDiv.className = 'paper-snippet';
+        snippetDiv.textContent = summary;
+        card.appendChild(snippetDiv);
+
+        // Actions
+        const actions = document.createElement('div');
+        actions.className = 'paper-actions';
+        
+        const readBtn = document.createElement('button');
+        readBtn.className = 'action-btn';
+        readBtn.textContent = '📖 Read';
+        readBtn.addEventListener('click', () => openModal({id, title, authors, updated, summary, pdfLink, categories}));
+        
+        const pdfBtn = document.createElement('button');
+        pdfBtn.className = 'action-btn';
+        pdfBtn.textContent = '📄 PDF';
+        pdfBtn.addEventListener('click', () => window.open(pdfLink, '_blank'));
+        
+        const saveBtn = document.createElement('button');
+        saveBtn.className = 'action-btn';
+        saveBtn.textContent = '💾 Save';
+        saveBtn.addEventListener('click', () => saveFavorite({id, title, authors, updated, summary, pdfLink, categories}, card));
+        
+        const shareBtn = document.createElement('button');
+        shareBtn.className = 'action-btn';
+        shareBtn.textContent = '🔗 Share';
+        shareBtn.addEventListener('click', () => sharePaper({id, title}));
+
+        actions.append(readBtn, pdfBtn, saveBtn, shareBtn);
+        card.appendChild(actions);
+        
+        resultsGrid.appendChild(card);
+        console.log('Card added to grid');
+      }
+      
+      updateFavCount();
+      console.log('Rendering complete');
+    }
+
+    /* ---------- Favorites (LocalStorage) ---------- */
+    function favoritesKey() { return 'researchflow_favs_v1'; }
+    
+    function saveFavorite(item, cardEl) {
+      const favs = JSON.parse(localStorage.getItem(favoritesKey()) || '[]');
+      if(favs.find(f => f.id === item.id)) {
+        alert('Already in favorites');
+        return;
+      }
+      favs.unshift(item);
+      localStorage.setItem(favoritesKey(), JSON.stringify(favs));
+      // animate
+      if (cardEl) {
+        cardEl.style.transition = 'transform .4s, opacity .4s';
+        cardEl.style.transform = 'translateX(-10px)';
+        setTimeout(() => cardEl.style.transform = '', 200);
+      }
+      updateFavCount();
+      renderRecentActivity();
+    }
+    
+    function loadFavorites() { 
+      return JSON.parse(localStorage.getItem(favoritesKey()) || '[]'); 
+    }
+    
+    function removeFavorite(id) { 
+      let favs = loadFavorites();
+      favs = favs.filter(f => f.id !== id);
+      localStorage.setItem(favoritesKey(), JSON.stringify(favs));
+      updateFavCount();
+      renderRecentActivity();
+    }
+    
+    function updateFavCount() { 
+      const count = loadFavorites().length; 
+      const favCountEl = $('#favCount');
+      if (favCountEl) {
+        favCountEl.innerText = count + ' Saved';
+      }
+    }
+
+    /* ---------- Recent Activity ---------- */
+    function addRecent(item) { 
+      const key = 'researchflow_recent_v1'; 
+      let r = JSON.parse(localStorage.getItem(key) || '[]'); 
+      r = r.filter(x => x.id !== item.id); 
+      r.unshift({id: item.id, title: item.title, date: new Date().toISOString()}); 
+      r = r.slice(0, 10); 
+      localStorage.setItem(key, JSON.stringify(r)); 
+      renderRecentActivity(); 
+    }
+    
+    function renderRecentActivity() { 
+      const key = 'researchflow_recent_v1'; 
+      const r = JSON.parse(localStorage.getItem(key) || '[]'); 
+      const recentList = $('#recentList'); 
+      if (recentList) {
+        recentList.innerHTML = ''; 
+        for(const item of r) { 
+          const li = document.createElement('li'); 
+          li.textContent = `${new Date(item.date).toLocaleDateString()} — ${item.title.substring(0, 50)}...`;
+          recentList.appendChild(li);
+        }
+      }
+    }
+
+    /* ---------- Modal ---------- */
+    const modal = $('#modal');
+    function openModal(data){
+      $('#modalTitle').innerText = data.title;
+      $('#modalAuthors').innerText = data.authors;
+      $('#modalDate').innerText = `Submitted/Updated: ${data.updated} • Categories: ${data.categories}`;
+      $('#modalAbstract').innerText = data.summary;
+      $('#openArxiv').onclick = ()=>window.open(data.id,'_blank');
+      $('#downloadPdf').onclick = ()=>window.open(data.pdfLink,'_blank');
+      $('#citeBtn').onclick = ()=>{
+        const cite = `${data.authors} (${(data.updated||'').split('-')[0]}). ${data.title}. arXiv.`;
+        navigator.clipboard?.writeText(cite).then(()=>alert('Copied citation to clipboard'))
+      };
+      modal.classList.add('open');
+      addRecent(data);
+      // fetch related (simple: search by first author or first category)
+      fetchRelated(data);
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      const closeModal = $('#closeModal');
+      if (closeModal) {
+        closeModal.addEventListener('click', () => {
+          const modal = $('#modal');
+          if (modal) modal.classList.remove('open');
+        });
+      }
+    });
+
+    async function fetchRelated(data){
+      const firstCat = data.categories?.split(',')[0]||''; const q = firstCat? `cat:${firstCat}`: `all:${encodeURIComponent(data.title.split(' ').slice(0,6).join(' '))}`;
+      const url = `${API_BASE}search_query=${q}&start=0&max_results=4`;
+      try{
+        const r = await fetch(url); const t = await r.text(); const xml = new DOMParser().parseFromString(t,'application/xml');
+        const entries = Array.from(xml.querySelectorAll('entry')).slice(0,4).map(e=>({id:e.querySelector('id')?.textContent,title:e.querySelector('title')?.textContent.trim()}));
+        const related = $('#related'); related.innerHTML=''; for(const e of entries){ const a = el('div',{className:'small',innerText:e.title}); a.addEventListener('click',()=>window.open(e.id,'_blank')); related.appendChild(a) }
+      }catch(err){console.warn('related fetch failed',err)}
+    }
+
+    /* ---------- Intersection Observer for scroll animations & infinite load ---------- */
+    const io = new IntersectionObserver((entries) => {
+      for(const ent of entries) { 
+        if(ent.isIntersecting) ent.target.classList.add('in-view');
+      }
+    }, {threshold: 0.12});
+
+    function observeCards() { 
+      $$('article.paper-card').forEach(c => io.observe(c)); 
+    }
+
+    // Infinite loading - will be initialized after DOM is loaded
+    let loadObserver;
+    document.addEventListener('DOMContentLoaded', function() {
+      const loadMoreButton = $('#loadMore');
+      if (loadMoreButton) {
+        loadObserver = new IntersectionObserver((entries) => {
+          for(const e of entries) { 
+            if(e.isIntersecting && state.start < state.totalResults - 1) {
+              fetchPapers(false);
+            }
+          }
+        }, {root: null, threshold: 0.6});
+        loadObserver.observe(loadMoreButton);
+      }
+    });
+
+    /* ---------- Event bindings ---------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Setting up search event listeners...');
+      
+      const searchBtn = $('#searchBtn');
+      const searchInput = $('#q');
+      const loadMore = $('#loadMore');
+      const exploreCats = $('#exploreCats');
+      const categorySelect = $('#category');
+      
+      console.log('Found elements:', {
+        searchBtn: !!searchBtn,
+        searchInput: !!searchInput,
+        loadMore: !!loadMore,
+        exploreCats: !!exploreCats,
+        categorySelect: !!categorySelect
+      });
+      
+      if (searchBtn) {
+        searchBtn.addEventListener('click', (e) => {
+          console.log('Search button clicked');
+          e.preventDefault();
+          fetchPapers(true);
+        });
+        console.log('Search button listener attached');
+      } else {
+        console.error('Search button not found!');
+      }
+      
+      if (searchInput) {
+        searchInput.addEventListener('keydown', e => { 
+          if (e.key === 'Enter') {
+            console.log('Enter key pressed in search input');
+            e.preventDefault();
+            fetchPapers(true);
+          }
+        });
+        console.log('Search input listener attached');
+      } else {
+        console.error('Search input not found!');
+      }
+      
+      if (categorySelect) {
+        categorySelect.addEventListener('change', () => {
+          console.log('Category changed, auto-searching...');
+          const searchInput = $('#q');
+          if (searchInput && searchInput.value.trim()) {
+            fetchPapers(true);
+          }
+        });
+      }
+      
+      if (loadMore) {
+        loadMore.addEventListener('click', () => {
+          console.log('Load more clicked');
+          fetchPapers(false);
+        });
+      }
+      
+      if (exploreCats) {
+        exploreCats.addEventListener('click', () => { 
+          const category = document.getElementById('category');
+          if (category) category.focus();
+        });
+      }
+      
+      // Test API button removed for production
+      /*
+      const testBtn = document.createElement('button');
+      testBtn.textContent = 'Test API';
+      testBtn.style.cssText = 'position:fixed;top:10px;right:10px;z-index:1000;padding:10px;background:red;color:white;border:none;border-radius:5px;cursor:pointer;';
+      testBtn.addEventListener('click', async () => {
+        console.log('Test API call triggered');
+        
+        try {
+          const testUrl = 'http://export.arxiv.org/api/query?search_query=all:"machine learning"&max_results=5';
+          console.log('Testing URL:', testUrl);
+          
+          const response = await fetch(testUrl);
+          console.log('Response status:', response.status);
+          
+          const text = await response.text();
+          console.log('Response length:', text.length);
+          console.log('First 500 chars:', text.substring(0, 500));
+          
+          const parser = new DOMParser();
+          const xml = parser.parseFromString(text, 'application/xml');
+          const entries = xml.querySelectorAll('entry');
+          console.log('Found entries:', entries.length);
+          
+          if (entries.length > 0) {
+            console.log('First entry title:', entries[0].querySelector('title')?.textContent);
+            
+            // Force show results
+            showSearchResults();
+            
+            // Clear and add test results
+            if (resultsGrid) {
+              resultsGrid.innerHTML = '';
+              
+              for (let i = 0; i < Math.min(3, entries.length); i++) {
+                const entry = entries[i];
+                const title = entry.querySelector('title')?.textContent || 'No title';
+                const authors = Array.from(entry.querySelectorAll('author name')).map(n => n.textContent).join(', ');
+                
+                const testCard = document.createElement('div');
+                testCard.className = 'paper-card';
+                testCard.innerHTML = `
+                  <h3>${title}</h3>
+                  <div class="paper-meta">
+                    <span>👤 ${authors}</span>
+                  </div>
+                  <div class="paper-snippet">Test entry from arXiv API</div>
+                `;
+                resultsGrid.appendChild(testCard);
+              }
+            }
+          }
+          
+        } catch (error) {
+          console.error('Test failed:', error);
+          alert('Test failed: ' + error.message);
+        }
+      });
+      document.body.appendChild(testBtn);
+      */
+    });
+    /* ---------- Additional Features ---------- */
+    function sharePaper(data) {
+      if (navigator.share) {
+        navigator.share({
+          title: data.title,
+          url: data.id
+        }).catch(err => console.log('Error sharing:', err));
+      } else {
+        navigator.clipboard?.writeText(data.id).then(() => 
+          alert('Paper link copied to clipboard!')
+        ).catch(err => {
+          console.log('Error copying to clipboard:', err);
+          alert('Unable to copy link');
+        });
+      }
+    }
+
+    /* ---------- Additional Event Listeners ---------- */
+    document.addEventListener('DOMContentLoaded', function() {
+      // Toggle filters
+      const toggleFilters = $('#toggleFilters');
+      if (toggleFilters) {
+        toggleFilters.addEventListener('click', () => { 
+          const filters = $('#filters');
+          if (filters) filters.classList.toggle('hidden');
+        });
+      }
+      
+      // Export results
+      const exportResults = $('#exportResults');
+      if (exportResults) {
+        exportResults.addEventListener('click', exportResultsFunction);
+      }
+
+      // Newsletter signup
+      const newsletterBtn = document.querySelector('.newsletter-btn');
+      if (newsletterBtn) {
+        newsletterBtn.addEventListener('click', function() {
+          const emailInput = document.querySelector('.newsletter-input');
+          if (emailInput && emailInput.value) {
+            alert('Thank you for subscribing! We\'ll keep you updated with the latest research insights.');
+            emailInput.value = '';
+          }
+        });
+      }
+
+      // Demo interactions
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+          // Update demo content based on selected tab
+          const content = document.getElementById('platformDemo');
+          if (content) {
+            const tabName = this.textContent.toLowerCase();
+            
+            switch(tabName) {
+              case 'search':
+                content.innerHTML = '<div class="demo-search"><input placeholder="Search 100M+ papers..." style="width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:var(--surface);color:white;"/></div>';
+                break;
+              case 'analyze':
+                content.innerHTML = '<div class="demo-chart" style="height:200px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted);">📊 Citation Analysis Dashboard</div>';
+                break;
+              case 'collaborate':
+                content.innerHTML = '<div class="demo-collab" style="display:flex;gap:8px;"><div style="flex:1;background:var(--surface);padding:12px;border-radius:8px;">💬 Team Discussion</div><div style="flex:1;background:var(--surface);padding:12px;border-radius:8px;">📝 Shared Notes</div></div>';
+                break;
+            }
+          }
+        });
+      });
+
+      // Initialize
+      console.log('ResearchFlow: Initializing...');
+      try {
+        updateFavCount(); 
+        renderRecentActivity();
+        initPlatformDemo();
+        
+        // Auto-search removed - search results will only show when user searches
+        
+        console.log('ResearchFlow: Initialization complete');
+      } catch (error) {
+        console.error('ResearchFlow: Initialization error:', error);
+      }
+    });
+
+    // Rename export function to avoid conflicts
+    function exportResultsFunction() {
+      const papers = Array.from(document.querySelectorAll('.paper-card')).map(card => {
+        const title = card.querySelector('h3')?.textContent || '';
+        const meta = card.querySelector('.paper-meta')?.textContent || '';
+        const summary = card.querySelector('.paper-snippet')?.textContent || '';
+        return { title, meta, summary };
+      });
+      
+      const csv = papers.map(p => `"${p.title}","${p.meta}","${p.summary}"`).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'research-results.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+  </script>
+</body>
+</html>

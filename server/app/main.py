@@ -1,0 +1,49 @@
+"""FastAPI application factory and foundation wiring."""
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.v1.endpoints.health import router as health_router
+from app.api.v1.router import api_v1_router
+from app.core.config import Settings, get_settings
+from app.core.exceptions import register_exception_handlers
+from app.core.logging import configure_logging, get_logger
+from app.core.middleware import RequestContextMiddleware
+
+
+def create_app(settings_override: Settings | None = None) -> FastAPI:
+    """Create and configure the modular FastAPI application."""
+    settings = settings_override or get_settings()
+    configure_logging(settings.log_level)
+    logger = get_logger(__name__)
+
+    app = FastAPI(
+        title=settings.app_name,
+        version=settings.app_version,
+        docs_url="/docs" if settings.app_env != "production" else None,
+        redoc_url="/redoc" if settings.app_env != "production" else None,
+    )
+
+    if settings_override is not None:
+        app.dependency_overrides[get_settings] = lambda: settings_override
+
+    app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.backend_cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
+    )
+
+    register_exception_handlers(app)
+
+    # Root health endpoints (/health, /health/ready) and /api/v1/* prefix
+    app.include_router(health_router)
+    app.include_router(api_v1_router, prefix="/api/v1")
+
+    logger.info("fastapi_app_initialized", app_env=settings.app_env, version=settings.app_version)
+    return app
+
+
+app = create_app()
