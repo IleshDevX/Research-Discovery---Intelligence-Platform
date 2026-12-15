@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <link href="http://arxiv.org/api/query?search_query=cat%3Acs.AI+AND+ti%3Atransformer&amp;id_list=&amp;start=0&amp;max_results=2" rel="self" type="application/atom+xml"/>
+  <title type="html">ArXiv Query: search_query=cat:cs.AI AND ti:transformer</title>
+  <id>http://arxiv.org/api/recorded-fixture-search</id>
+  <updated>2026-12-15T00:00:00-05:00</updated>
+  <opensearch:totalResults>5528</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2612.21220v1</id>
+    <updated>2026-12-13T22:49:43Z</updated>
+    <published>2026-12-13T22:49:43Z</published>
+    <title>Same-Meaning Marker Redraws and Image Transformations in Mammography Classifiers</title>
+    <summary>Recorded test fixture abstract for automated transport validation.</summary>
+    <author><name>Md Mehedi Hasan</name></author>
+    <arxiv:primary_category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <link href="http://arxiv.org/abs/2612.21220v1" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2612.21220v1" rel="related" type="application/pdf"/>
+  </entry>
+</feed>

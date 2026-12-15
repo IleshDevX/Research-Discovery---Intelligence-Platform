@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE foo [
+  <!ENTITY xxe SYSTEM "file:///etc/passwd">
+]>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>&xxe;</title>
+</feed>

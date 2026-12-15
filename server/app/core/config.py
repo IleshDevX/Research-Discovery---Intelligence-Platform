@@ -38,7 +38,13 @@ class Settings(BaseSettings):
     )
 
     arxiv_user_agent: str = "ResearchDiscoveryPlatform/0.1 (mailto:admin@example.edu)"
+    arxiv_query_api_url: str = "https://export.arxiv.org/api/query"
     arxiv_min_interval_seconds: float = Field(default=3.0, ge=3.0)
+    arxiv_connect_timeout_seconds: float = Field(default=10.0, gt=0.5, le=30.0)
+    arxiv_read_timeout_seconds: float = Field(default=30.0, gt=1.0, le=120.0)
+    arxiv_max_response_bytes: int = Field(default=10 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
+    arxiv_max_retries: int = Field(default=3, ge=0, le=5)
+    arxiv_retry_base_delay_seconds: float = Field(default=2.0, gt=0.0, le=30.0)
     readiness_check_timeout_seconds: float = Field(default=1.5, gt=0.1, le=10.0)
 
     ai_enabled: bool = False
