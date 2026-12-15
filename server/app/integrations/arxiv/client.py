@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger
+from app.integrations.arxiv.coordinator import DistributedArxivCoordinator
 from app.integrations.arxiv.exceptions import (
     ArxivIntegrationError,
     ArxivMalformedResponseError,
@@ -86,6 +87,7 @@ class ArxivClient:
         self,
         settings: Settings | None = None,
         scheduler: ArxivRequestScheduler | None = None,
+        coordinator: DistributedArxivCoordinator | None = None,
         transport: httpx.AsyncBaseTransport | None = None,
     ) -> None:
         self._settings = settings or get_settings()
@@ -93,6 +95,7 @@ class ArxivClient:
         self._scheduler = scheduler or ArxivRequestScheduler(
             min_interval_seconds=self._settings.arxiv_min_interval_seconds
         )
+        self._coordinator = coordinator
         self._custom_transport = transport
         self._client: httpx.AsyncClient | None = None
 
@@ -205,7 +208,12 @@ class ArxivClient:
             error_code: str | None = None
 
             try:
-                async with self._scheduler.acquire() as wait_ms:
+                slot_cm = (
+                    self._coordinator.acquire_slot(service="query_api")
+                    if self._coordinator is not None
+                    else self._scheduler.acquire()
+                )
+                async with slot_cm as wait_ms:
                     cumulative_wait_ms = round(cumulative_wait_ms + wait_ms, 2)
                     attempt_started = time.perf_counter()
                     async with client.stream("GET", endpoint, params=http_params) as response:

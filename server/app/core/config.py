@@ -45,6 +45,15 @@ class Settings(BaseSettings):
     arxiv_max_response_bytes: int = Field(default=10 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
     arxiv_max_retries: int = Field(default=3, ge=0, le=5)
     arxiv_retry_base_delay_seconds: float = Field(default=2.0, gt=0.0, le=30.0)
+    arxiv_cache_search_ttl_seconds: int = Field(default=1800, ge=1, le=86400)
+    arxiv_cache_paper_ttl_seconds: int = Field(default=86400, ge=1, le=604800)
+    arxiv_cache_stale_grace_seconds: int = Field(default=604800, ge=0, le=2592000)
+    arxiv_max_queue_depth: int = Field(default=20, ge=1, le=500)
+    arxiv_queue_wait_timeout_seconds: float = Field(default=30.0, gt=0.1, le=180.0)
+    arxiv_circuit_failure_threshold: int = Field(default=5, ge=1, le=50)
+    arxiv_circuit_recovery_seconds: float = Field(default=60.0, gt=0.1, le=600.0)
+    arxiv_user_rate_limit_requests: int = Field(default=30, ge=1, le=1000)
+    arxiv_user_rate_limit_window_seconds: int = Field(default=60, ge=1, le=3600)
     readiness_check_timeout_seconds: float = Field(default=1.5, gt=0.1, le=10.0)
 
     ai_enabled: bool = False

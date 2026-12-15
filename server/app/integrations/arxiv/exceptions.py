@@ -118,3 +118,63 @@ class ArxivMalformedResponseError(ArxivIntegrationError):
             message=message,
             status_code=status.HTTP_502_BAD_GATEWAY,
         )
+
+
+class ArxivQueueFullError(ArxivIntegrationError):
+    """Raised when the bounded arXiv request queue is at capacity."""
+
+    def __init__(self, max_depth: int) -> None:
+        super().__init__(
+            code="ARXIV_QUEUE_FULL",
+            message="arXiv request queue is full. Please retry shortly.",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            details={"max_queue_depth": max_depth},
+        )
+
+
+class ArxivQueueTimeoutError(ArxivIntegrationError):
+    """Raised when a queued request times out waiting for the distributed slot."""
+
+    def __init__(self, wait_timeout_seconds: float) -> None:
+        super().__init__(
+            code="ARXIV_QUEUE_TIMEOUT",
+            message="Timed out waiting in the arXiv request coordination queue.",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            details={"wait_timeout_seconds": wait_timeout_seconds},
+        )
+
+
+class ArxivCircuitOpenError(ArxivIntegrationError):
+    """Raised when the arXiv circuit breaker is OPEN due to persistent upstream failures."""
+
+    def __init__(self, recovery_seconds: float) -> None:
+        super().__init__(
+            code="ARXIV_CIRCUIT_OPEN",
+            message="arXiv upstream circuit breaker is open; live calls are temporarily paused.",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            details={"recovery_seconds": recovery_seconds},
+        )
+
+
+class ArxivCoordinatorUnavailableError(ArxivIntegrationError):
+    """Raised when Redis/coordinator fails; blocks uncontrolled upstream arXiv traffic."""
+
+    def __init__(self, reason: str = "Redis coordination backend unavailable.") -> None:
+        super().__init__(
+            code="ARXIV_COORDINATOR_UNAVAILABLE",
+            message="Distributed arXiv rate coordinator is unavailable; upstream call blocked.",
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            details={"reason": reason},
+        )
+
+
+class ArxivClientRateLimitedError(AppError):
+    """Raised when an application user/IP exceeds per-user request quotas."""
+
+    def __init__(self, retry_after_seconds: int) -> None:
+        super().__init__(
+            code="CLIENT_RATE_LIMITED",
+            message="Too many requests. Please slow down and try again shortly.",
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            details={"retry_after_seconds": retry_after_seconds},
+        )

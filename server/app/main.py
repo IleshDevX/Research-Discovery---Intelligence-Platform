@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from redis.asyncio import from_url as redis_from_url
 
 from app.api.v1.endpoints.health import router as health_router
 from app.api.v1.router import api_v1_router
@@ -13,7 +14,7 @@ from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
 from app.core.middleware import RequestContextMiddleware
 from app.db.session import dispose_engine
-from app.integrations.arxiv.client import ArxivClient
+from app.integrations.arxiv.gateway import ArxivGateway
 
 
 def create_app(settings_override: Settings | None = None) -> FastAPI:
@@ -24,14 +25,18 @@ def create_app(settings_override: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app_instance: FastAPI) -> AsyncGenerator[None, None]:
-        arxiv_client = ArxivClient(settings=settings)
-        await arxiv_client.startup()
-        app_instance.state.arxiv_client = arxiv_client
-        logger.info("arxiv_client_started", endpoint=settings.arxiv_query_api_url)
+        redis_client = redis_from_url(settings.redis_url, decode_responses=False)
+        arxiv_gateway = ArxivGateway(redis_client=redis_client, settings=settings)
+        await arxiv_gateway.startup()
+        app_instance.state.redis_client = redis_client
+        app_instance.state.arxiv_gateway = arxiv_gateway
+        app_instance.state.arxiv_client = arxiv_gateway.client
+        logger.info("arxiv_gateway_started", endpoint=settings.arxiv_query_api_url)
         try:
             yield
         finally:
-            await arxiv_client.aclose()
+            await arxiv_gateway.aclose()
+            await redis_client.aclose()
             await dispose_engine()
             logger.info("application_resources_closed")
 

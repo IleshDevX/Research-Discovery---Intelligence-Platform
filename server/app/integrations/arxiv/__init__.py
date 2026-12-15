@@ -1,24 +1,49 @@
 """Centralized arXiv integration package."""
 
+from app.integrations.arxiv.cache import ArxivRedisCache, build_cache_key
+from app.integrations.arxiv.circuit_breaker import ArxivCircuitBreaker
 from app.integrations.arxiv.client import ArxivClient
+from app.integrations.arxiv.coordinator import DistributedArxivCoordinator
 from app.integrations.arxiv.exceptions import (
+    ArxivCircuitOpenError,
+    ArxivClientRateLimitedError,
+    ArxivCoordinatorUnavailableError,
     ArxivDisallowedEndpointError,
     ArxivIntegrationError,
     ArxivMalformedResponseError,
     ArxivQueryError,
+    ArxivQueueFullError,
+    ArxivQueueTimeoutError,
     ArxivRateLimitError,
     ArxivResponseTooLargeError,
     ArxivTimeoutError,
     ArxivUnavailableError,
     ArxivValidationError,
 )
+from app.integrations.arxiv.gateway import (
+    ArxivGateway,
+    ArxivGatewayMetrics,
+    ArxivGatewayResponse,
+)
+from app.integrations.arxiv.parser import parse_arxiv_atom_feed
+from app.integrations.arxiv.query_builder import build_arxiv_query, compile_query_node
 from app.integrations.arxiv.scheduler import ArxivRequestScheduler
 from app.integrations.arxiv.schemas import (
     APPROVED_ARXIV_ENDPOINTS,
     APPROVED_ARXIV_QUERY_ENDPOINT,
+    ArxivAuthorDTO,
     ArxivDiagnostics,
+    ArxivLinkDTO,
+    ArxivPaginationDTO,
+    ArxivPaperDTO,
+    ArxivParsedFeedDTO,
     ArxivQueryParams,
     ArxivRawResponse,
+    ArxivStructuredQueryRequest,
+    QueryGroupNode,
+    QueryNode,
+    QueryTermNode,
+    split_arxiv_identifier,
     validate_approved_arxiv_endpoint,
     validate_arxiv_identifier,
 )
@@ -26,20 +51,45 @@ from app.integrations.arxiv.schemas import (
 __all__ = [
     "APPROVED_ARXIV_ENDPOINTS",
     "APPROVED_ARXIV_QUERY_ENDPOINT",
+    "ArxivAuthorDTO",
+    "ArxivCircuitBreaker",
+    "ArxivCircuitOpenError",
     "ArxivClient",
+    "ArxivClientRateLimitedError",
+    "ArxivCoordinatorUnavailableError",
     "ArxivDiagnostics",
     "ArxivDisallowedEndpointError",
+    "ArxivGateway",
+    "ArxivGatewayMetrics",
+    "ArxivGatewayResponse",
     "ArxivIntegrationError",
+    "ArxivLinkDTO",
     "ArxivMalformedResponseError",
+    "ArxivPaginationDTO",
+    "ArxivPaperDTO",
+    "ArxivParsedFeedDTO",
     "ArxivQueryError",
     "ArxivQueryParams",
+    "ArxivQueueFullError",
+    "ArxivQueueTimeoutError",
     "ArxivRateLimitError",
     "ArxivRawResponse",
+    "ArxivRedisCache",
     "ArxivRequestScheduler",
     "ArxivResponseTooLargeError",
+    "ArxivStructuredQueryRequest",
     "ArxivTimeoutError",
     "ArxivUnavailableError",
     "ArxivValidationError",
+    "DistributedArxivCoordinator",
+    "QueryGroupNode",
+    "QueryNode",
+    "QueryTermNode",
+    "build_arxiv_query",
+    "build_cache_key",
+    "compile_query_node",
+    "parse_arxiv_atom_feed",
+    "split_arxiv_identifier",
     "validate_approved_arxiv_endpoint",
     "validate_arxiv_identifier",
 ]

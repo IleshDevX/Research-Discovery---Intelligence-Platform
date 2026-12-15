@@ -2,7 +2,7 @@
 
 **Active Version:** Version 1.0 — Research Discovery Platform  
 **Active Stage:** Stage 2 — arXiv Integration  
-**Completed Phases:** 6 / 30 (20.0%)
+**Completed Phases:** 8 / 30 (26.7%)
 
 ---
 
@@ -15,8 +15,8 @@
 
 ## Stage 2 — arXiv Integration (V1.0)
 - [x] **Phase 06** — arXiv API client implementation ([P06_REPORT.md](phase_reports/P06_REPORT.md))
-- [ ] **Phase 07** — Advanced query builder and XML parsing
-- [ ] **Phase 08** — API caching, throttling and request queue
+- [x] **Phase 07** — Advanced query builder and XML parsing ([P07_REPORT.md](phase_reports/P07_REPORT.md))
+- [x] **Phase 08** — API caching, throttling and request queue ([P08_REPORT.md](phase_reports/P08_REPORT.md))
 - [ ] **Phase 09** — OAI-PMH metadata synchronization
 - [ ] **Phase 10** — RSS feed integration
 

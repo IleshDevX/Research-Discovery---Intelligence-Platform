@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: Unicode, Math, Affiliations, and Missing Optionals</title>
+  <id>http://arxiv.org/api/unicode-math-fixture</id>
+  <updated>2026-12-15T05:00:00Z</updated>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2405.12345v2</id>
+    <updated>2024-06-01T12:30:00Z</updated>
+    <published>2024-05-20T09:15:00Z</published>
+    <title>  Schrödinger Operators on
+      $\mathcal{O}(n^2)$ Graphs  </title>
+    <summary>  We analyze α-decay bounds where $\sum_{i=1}^n \alpha_i \le 1$
+      holds across sparse manifolds.
+
+      Second paragraph preserves $E = mc^2$ and → arrows cleanly.  </summary>
+    <author>
+      <name>Élodie   Müller</name>
+      <arxiv:affiliation>ETH Zürich</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Kenji Sato</name>
+      <arxiv:affiliation>University of Tokyo</arxiv:affiliation>
+      <arxiv:affiliation>RIKEN AIP</arxiv:affiliation>
+    </author>
+    <arxiv:comment>  18 pages,   4 figures; accepted at NeurIPS  </arxiv:comment>
+    <arxiv:primary_category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <link title="doi" href="https://dx.doi.org/10.1007/s00220-024-0001" rel="related"/>
+    <link href="http://arxiv.org/abs/2405.12345v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2405.12345v2" rel="related" type="application/pdf"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.99999</id>
+    <updated>2024-05-22T08:00:00Z</updated>
+    <published>2024-05-22T08:00:00Z</published>
+    <title>Minimal Preprint Entry</title>
+    <summary>Abstract with no optional fields.</summary>
+    <author><name>Jane Doe</name></author>
+    <arxiv:primary_category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <link href="http://arxiv.org/abs/2405.99999" rel="alternate" type="text/html"/>
+  </entry>
+</feed>
